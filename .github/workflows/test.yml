@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the mod zip
+        run: |
+          mkdir -p dist
+          sh dev/package.sh dist
+      - name: Check what a release would do
+        run: sh dev/publish.sh dist/*.zip --dry-run

@@ -1,0 +1,24 @@
+{
+  "comment": "The mods dev/check.py loads this mod next to, at the versions it was last checked against. 'lua' mods are downloaded by dev/fetch_mods.py; 'stubs' hold only graphics and are stood in for by empty mods.",
+  "lua": {
+    "space-exploration": "0.7.64",
+    "space-exploration-postprocess": "0.7.8",
+    "aai-industry": "0.7.5",
+    "aai-containers": "0.4.0",
+    "aai-signal-transmission": "0.6.0",
+    "alien-biomes": "0.8.1",
+    "informatron": "0.5.0",
+    "jetpack": "0.5.1",
+    "robot_attrition": "0.7.0",
+    "shield-projector": "0.3.0"
+  },
+  "stubs": {
+    "space-exploration-graphics": "0.7.7",
+    "space-exploration-graphics-2": "0.7.3",
+    "space-exploration-graphics-3": "0.7.3",
+    "space-exploration-graphics-4": "0.7.3",
+    "space-exploration-graphics-5": "0.7.5",
+    "space-exploration-menu-simulations": "0.7.1",
+    "alien-biomes-graphics": "0.8.0"
+  }
+}

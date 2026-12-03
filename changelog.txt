@@ -1,0 +1,17 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 03. 12. 2026
+  Features:
+    - Foundry: casts Space Exploration's ingots four times as fast as a casting machine, with 50% built-in productivity. Also casts iridium ingots.
+    - Big mining drill: the area mining drill's upgrade, made in the foundry.
+    - Turbo transport belt, underground belt and splitter: the express belts' upgrade, made in the foundry. Planets only.
+    - Electromagnetic plant: makes copper cable, circuits, holmium cable and holmium solenoids with 50% built-in productivity.
+    - Cryogenic plant: runs Space Exploration's radiator and hypercooler recipes in space or on a planet, and a new recipe that makes thermofluid without chemical gel.
+    - Fusion reactor and fusion generator: cooled by thermofluid, with Space Exploration's plasma stream as the plasma.
+    - Biochamber: runs the vitamelange bloom and extract recipes with 50% built-in productivity, on electricity. Planets only.
+    - Agricultural tower and tree seeds: grows trees for wood. Planets only.
+    - Heating tower, stack inserter, tesla turret and rocket turret.
+    - Carbon fiber, made from coal and vitalic acid, and a carbon fiber recipe for space elevator cable.
+    - Researches: transport belt capacity, artillery shell damage, and productivity for steel plate, low density structure, processing unit, plastic bar, rocket fuel and cargo rocket section.
+  Info:
+    - The railgun turret is not included yet: its graphics are not in this release.

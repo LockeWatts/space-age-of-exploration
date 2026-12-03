@@ -1,0 +1,41 @@
+Asset, copyright and origin notice
+==================================
+
+Mod: Space Age of Exploration (space-age-of-exploration)
+
+1. The code this mod's author wrote is under the MIT licence in LICENSE. That
+   covers the Lua files outside prototypes/space-age/, the locale file and the
+   tools in the repository's dev/ folder.
+
+2. Everything under space-age/ (graphics and sounds) and under
+   prototypes/space-age/ (prototype definitions) comes from Factorio: Space Age
+   and remains the copyrighted property of Wube Software Ltd. It is NOT covered
+   by the MIT licence. The prototype definitions are Wube's, unchanged apart
+   from file paths and the removal of fields that need Space Age's planets or
+   its freezing feature.
+
+3. The mod sets expansion_required and space_travel_required, so the game only
+   loads it for players who own the Space Age expansion. The Space Age mod
+   itself has to be switched off, because Space Exploration does not load
+   alongside it.
+
+4. Wube's terms of service allow adaptations of Factorio assets to be shared
+   as part of a mod, and Wube keeps the right to ask for their removal.
+   Factorio staff have said that Space Age assets must not be given to players
+   who do not own the expansion, which point 3 is there to ensure.
+
+5. The graphics and sounds were copied from these released community mods,
+   which carry them for the same purpose:
+     - mosii-sei 2.1.9 (Space Exploration Integration, by MOSII2710, after
+       xkyouchoux): 420 files
+     - um-standalone-big-mining-drill: 81 files
+     - sei-turbo-belts-2: 17 files
+     - um-standalone-stack-inserter: 7 files
+   The prototype definitions were read from Wube's public factorio-data
+   repository, tag 2.1.26.
+
+6. This is a fan-made mod. It is not made or endorsed by Wube Software or by
+   the authors of Space Exploration.
+
+Terms of service: https://www.factorio.com/terms-of-service
+Staff clarification: https://forums.factorio.com/viewtopic.php?t=120240

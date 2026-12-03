@@ -1,0 +1,16 @@
+{
+  "name": "space-age-of-exploration",
+  "version": "0.1.0",
+  "title": "Space Age of Exploration",
+  "author": "LockeWatts",
+  "homepage": "https://github.com/LockeWatts/space-age-of-exploration",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.23",
+    "space-exploration >= 0.7.64",
+    "! space-age"
+  ],
+  "description": "Space Age's buildings, turrets and bonus researches inside Space Exploration, recosted with Space Exploration's materials and placed in its tech tree. Needs the Space Age expansion to be owned, with the Space Age mod itself switched off.",
+  "expansion_required": true,
+  "space_travel_required": true
+}
