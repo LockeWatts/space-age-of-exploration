@@ -11,7 +11,6 @@ Date: 03. 12. 2026
     - Biochamber: runs the vitamelange bloom and extract recipes with 50% built-in productivity, on electricity. Planets only.
     - Agricultural tower and tree seeds: grows trees for wood. Planets only.
     - Heating tower, stack inserter, tesla turret and rocket turret.
+    - Railgun turret: fires Space Exploration's railgun ammo, made in the cryogenic plant.
     - Carbon fiber, made from coal and vitalic acid, and a carbon fiber recipe for space elevator cable.
     - Researches: transport belt capacity, artillery shell damage, and productivity for steel plate, low density structure, processing unit, plastic bar, rocket fuel and cargo rocket section.
-  Info:
-    - The railgun turret is not included yet: its graphics are not in this release.

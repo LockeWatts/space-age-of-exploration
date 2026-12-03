@@ -24,13 +24,15 @@ Mod: Space Age of Exploration (space-age-of-exploration)
    Factorio staff have said that Space Age assets must not be given to players
    who do not own the expansion, which point 3 is there to ensure.
 
-5. The graphics and sounds were copied from these released community mods,
-   which carry them for the same purpose:
+5. Most of the graphics and sounds were copied from these released community
+   mods, which carry them for the same purpose:
      - mosii-sei 2.1.9 (Space Exploration Integration, by MOSII2710, after
-       xkyouchoux): 420 files
+       xkyouchoux): 421 files
      - um-standalone-big-mining-drill: 81 files
      - sei-turbo-belts-2: 17 files
      - um-standalone-stack-inserter: 7 files
+   The railgun turret's files and eight technology icons (96 files) were
+   copied from the author's own installation of Space Age.
    The prototype definitions were read from Wube's public factorio-data
    repository, tag 2.1.26.
 

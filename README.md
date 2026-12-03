@@ -26,14 +26,13 @@ You need to own the Space Age expansion, with the Space Age mod itself switched 
 
 - **Tesla turret**, after Space Exploration's own tesla gun.
 - **Rocket turret.**
+- **Railgun turret.** Fires Space Exploration's railgun ammo for 10,000 damage a shot, at Space Age's range and firing rate. Made in the cryogenic plant.
 - **Artillery shell damage**, an infinite research.
 
 **Materials and researches**
 
-- **Carbon fiber**, made from coal and vitalic acid. It goes into the stack inserter, the rocket turret and a second, cheaper recipe for space elevator cable.
+- **Carbon fiber**, made from coal and vitalic acid. It goes into the stack inserter, the rocket turret, the railgun turret and a second, cheaper recipe for space elevator cable.
 - **Productivity researches** for steel plate, low density structure, processing unit, plastic bar, rocket fuel and cargo rocket section. Each has 30 levels of +10%. The later levels need Space Exploration's deep space science packs.
-
-The railgun turret is not in this release.
 
 ## What it leaves alone
 

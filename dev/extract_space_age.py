@@ -88,7 +88,7 @@ TECHNOLOGY_ICONS = [
     "cryogenic-plant", "fusion-reactor", "railgun", "carbon-fiber", "rocket-turret", "agriculture",
     "tree-seeding", "heating-tower", "biochamber", "stack-inserter", "transport-belt-capacity",
     "steel-plate-productivity", "low-density-structure-productivity", "processing-unit-productivity",
-    "plastics-productivity", "rocket-fuel-productivity", "rocket-part-productivity", "artillery-damage",
+    "plastics-productivity", "rocket-fuel-productivity", "artillery-damage",
 ]
 
 SPACE_AGE = "__space-age__/"

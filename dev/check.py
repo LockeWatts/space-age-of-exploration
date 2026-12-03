@@ -248,6 +248,7 @@ class Check:
             # when it is not given), and as many rows as that takes.
             frames = sprite.get("frame_count", 1) * sprite.get("direction_count", 1)
             columns = sprite.get("line_length") or sprite.get("frame_count", 1)
+            columns = min(columns, frames)      # a single frame cut out of a sheet reads one cell
             rows = -(-frames // columns)
             if sprite.get("filenames"):
                 # Split over several files, each holding lines_per_file rows but the last.
