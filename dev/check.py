@@ -11,6 +11,7 @@ checks everything the mod added or changed:
             fast-replace group as what it replaces, which the game insists on
   recipes   every recipe is unlocked by a technology and can be made somewhere
   pipes     every pipe and heat connection faces north, east, south or west
+  engine    the prototypes the game itself needs with space travel on exist
   files     every file the mod's prototypes name is in the mod
   sprites   every image is at least as large as the sprite sheet read from it
   leftovers no prototype still names something only Space Age has
@@ -264,6 +265,12 @@ class Check:
                 self.problem("sprite %s: needs %dx%d, the image is %dx%d" % (rel, need[0], need[1], size[0], size[1]))
         return len(seen)
 
+    def engine(self):
+        """Prototypes the game itself looks up by name when a feature flag is on."""
+        info = json.load(open(os.path.join(MOD, "info.json")))
+        if info.get("space_travel_required") and "empty-space" not in self.raw.get("tile", {}):
+            self.problem("no tile named 'empty-space', which the game needs with space travel on")
+
     def connections(self):
         """A pipe or heat connection may only face north, east, south or west."""
         for kind, name, proto, new in self.ours:
@@ -324,6 +331,7 @@ def main():
     check.upgrades()
     check.recipes()
     check.connections()
+    check.engine()
     files = check.files()
     check.leftovers(space_age_only)
 

@@ -2,6 +2,7 @@
 -- changed to fit Space Exploration. Everything here runs after Space
 -- Exploration's data.lua and before its final processing, so Space Exploration
 -- treats these prototypes like any other mod's.
+require("prototypes.engine")
 require("prototypes.categories")
 require("prototypes.import")
 require("prototypes.buildings")

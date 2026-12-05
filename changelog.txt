@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.2
+Date: 05. 12. 2026
+  Bugfixes:
+    - Fixed that the game would not start with the mod: it asked for a tile named "empty-space", which Space Age normally supplies.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.1
 Date: 05. 12. 2026
   Bugfixes:
