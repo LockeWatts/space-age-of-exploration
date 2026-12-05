@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 05. 12. 2026
+  Bugfixes:
+    - Fixed that the game would not load the mod. The pipe and heat connections of the Space Age buildings pointed in directions the game does not accept.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 05. 12. 2026
   Features:

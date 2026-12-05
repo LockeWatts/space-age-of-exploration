@@ -325,7 +325,7 @@ return {
       {
         always_draw_covers = false,
         enable_working_visualisations = {"input-pipe"},
-        pipe_connections = {{direction = 8, flow_direction = "input", position = {-1, 2}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "input", position = {-1, 2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -411,7 +411,7 @@ return {
       {
         always_draw_covers = false,
         enable_working_visualisations = {"input-pipe"},
-        pipe_connections = {{direction = 8, flow_direction = "input", position = {1, 2}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "input", position = {1, 2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -497,7 +497,7 @@ return {
       {
         always_draw_covers = false,
         enable_working_visualisations = {"output-pipe"},
-        pipe_connections = {{direction = 3, flow_direction = "output", position = {-1, -2}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "output", position = {-1, -2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -583,7 +583,7 @@ return {
       {
         always_draw_covers = false,
         enable_working_visualisations = {"output-pipe"},
-        pipe_connections = {{direction = 3, flow_direction = "output", position = {1, -2}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "output", position = {1, -2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -886,7 +886,7 @@ return {
     },
     icon = "__space-age-of-exploration__/space-age/graphics/icons/foundry.png",
     icon_draw_specification = {scale = 2, shift = {0, -0.3}},
-    icons_positioning = {{inventory_index = 26, shift = {0, 1.25}}},
+    icons_positioning = {{inventory_index = defines.inventory.crafter_modules, shift = {0, 1.25}}},
     max_health = 350,
     minable = {mining_time = 0.2, result = "foundry"},
     module_slots = 4,

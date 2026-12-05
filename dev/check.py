@@ -10,6 +10,7 @@ checks everything the mod added or changed:
   upgrades  an upgrade target has the same size, collision mask and
             fast-replace group as what it replaces, which the game insists on
   recipes   every recipe is unlocked by a technology and can be made somewhere
+  pipes     every pipe and heat connection faces north, east, south or west
   files     every file the mod's prototypes name is in the mod
   sprites   every image is at least as large as the sprite sheet read from it
   leftovers no prototype still names something only Space Age has
@@ -263,6 +264,19 @@ class Check:
                 self.problem("sprite %s: needs %dx%d, the image is %dx%d" % (rel, need[0], need[1], size[0], size[1]))
         return len(seen)
 
+    def connections(self):
+        """A pipe or heat connection may only face north, east, south or west."""
+        for kind, name, proto, new in self.ours:
+            if not new:
+                continue
+
+            def visit(value, key):
+                if isinstance(value, dict) and "position" in value and "direction" in value \
+                        and value["direction"] not in (0, 4, 8, 12):
+                    self.problem("%s %s: connection direction %r is not north, east, south or west"
+                                 % (kind, name, value["direction"]))
+            walk(proto, visit)
+
     def leftovers(self, space_age_only):
         """Strings in our new prototypes that name something only Space Age defines."""
         for kind, name, proto, new in self.ours:
@@ -309,6 +323,7 @@ def main():
     check.names()
     check.upgrades()
     check.recipes()
+    check.connections()
     files = check.files()
     check.leftovers(space_age_only)
 

@@ -390,7 +390,7 @@ return {
             },
           },
         },
-        pipe_connections = {{direction = 3, flow_direction = "input", position = {-1, -1}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "input", position = {-1, -1}}},
         pipe_covers = {
           east = {
             layers = {
@@ -627,7 +627,7 @@ return {
             },
           },
         },
-        pipe_connections = {{direction = 3, flow_direction = "input", position = {1, -1}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "input", position = {1, -1}}},
         pipe_covers = {
           east = {
             layers = {
@@ -810,7 +810,7 @@ return {
             },
           },
         },
-        pipe_connections = {{direction = 8, flow_direction = "output", position = {1, 1}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "output", position = {1, 1}}},
         pipe_covers = {
           east = {
             layers = {
@@ -1047,7 +1047,7 @@ return {
             },
           },
         },
-        pipe_connections = {{direction = 8, flow_direction = "output", position = {-1, 1}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "output", position = {-1, 1}}},
         pipe_covers = {
           east = {
             layers = {

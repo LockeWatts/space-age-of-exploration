@@ -195,6 +195,10 @@ def _fetch(url, dest):
     return False
 
 
+# Defines whose real number is known and differs from their position in the documentation.
+DEFINE_VALUES = {("constant", "default_icon_size"): 64}
+
+
 class Harness:
     """One load of the game's settings and data stages.
 
@@ -299,17 +303,24 @@ class Harness:
         flags = {flag: any(i.get(flag + "_required") for i in self.info.values()) for flag in FLAGS}
         g.feature_flags = L.table_from(flags)
         defines = {}
+        self.defines = {}
         for group in self.api("runtime-api.json")["defines"]:
-            defines[group["name"]] = self._define(L, group)
+            defines[group["name"]] = self._define(L, group, self.defines.setdefault(group["name"], {}))
         g.defines = L.table_from(defines)
         return L
 
-    def _define(self, L, group):
+    def _define(self, L, group, record):
+        """One group of defines. The API file lists the names but not the game's
+        numbers, so each name gets its position in the documentation. That is the
+        real number for defines.direction and only a stand-in for the rest: never
+        write one of these numbers into a file the game will read (self.defines
+        maps them back to names)."""
         table = {}
-        for index, value in enumerate(group.get("values", [])):
-            table[value["name"]] = index
+        for value in group.get("values", []):
+            table[value["name"]] = DEFINE_VALUES.get((group["name"], value["name"]), value["order"])
+            record[value["name"]] = table[value["name"]]
         for sub in group.get("subkeys", []):
-            table[sub["name"]] = self._define(L, sub)
+            table[sub["name"]] = self._define(L, sub, record.setdefault(sub["name"], {}))
         return L.table_from(table)
 
     def run(self):

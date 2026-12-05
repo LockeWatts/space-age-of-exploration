@@ -146,6 +146,11 @@ def lua_number(value):
     return text[:-2] if text.endswith(".0") else text
 
 
+# Fields that hold one of the game's defines, and the group it comes from.
+DEFINE_KEYS = {"direction": "direction", "inventory_index": "inventory"}
+DEFINE_NAMES = {}       # group -> {harness number: name}, filled in by main()
+
+
 def lua(value, depth=0):
     """Python value -> Lua source, one short table per line where it fits."""
     if isinstance(value, str):
@@ -171,6 +176,11 @@ def lua(value, depth=0):
                 parts.append("[%d] = %s" % (number, lua(value[key], depth + 1)))
         for key in sorted(k for k in value if not (k.startswith("#") and k[1:].lstrip("-").isdigit())):
             name = key if IDENT.match(key) and key not in KEYWORDS else "[%s]" % lua_string(key)
+            if key in DEFINE_KEYS and isinstance(value[key], (int, float)) and not isinstance(value[key], bool):
+                # The harness only has stand-in numbers for defines, so these are written by name.
+                group = DEFINE_KEYS[key]
+                parts.append("%s = defines.%s.%s" % (name, group, DEFINE_NAMES[group][value[key]]))
+                continue
             parts.append("%s = %s" % (name, lua(value[key], depth + 1)))
     if not parts:
         return "{}"
@@ -189,6 +199,9 @@ def main():
     base = Harness(cache, {}).run()
     full_harness = Harness(cache, {}, wube=("elevated-rails", "recycler", "quality", "space-age"))
     full = full_harness.run()
+    for group in set(DEFINE_KEYS.values()):
+        DEFINE_NAMES[group] = {number: name for name, number in full_harness.defines[group].items()}
+        assert len(DEFINE_NAMES[group]) == len(full_harness.defines[group]), group
 
     # Everything Space Age adds, by name, for the types we follow and for the report.
     added = {}

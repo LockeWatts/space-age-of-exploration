@@ -322,7 +322,7 @@ return {
     flags = {"placeable-neutral", "player-creation"},
     fluid_boxes = {
       {
-        pipe_connections = {{direction = 8, flow_direction = "input", position = {-2, 2}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "input", position = {-2, 2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -406,7 +406,7 @@ return {
       },
       {
         always_draw_covers = true,
-        pipe_connections = {{direction = 8, flow_direction = "input", position = {0, 2}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "input", position = {0, 2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -583,7 +583,7 @@ return {
         volume = 1000,
       },
       {
-        pipe_connections = {{direction = 8, flow_direction = "input", position = {2, 2}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "input", position = {2, 2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -666,7 +666,7 @@ return {
         volume = 1000,
       },
       {
-        pipe_connections = {{direction = 3, flow_direction = "output", position = {-2, -2}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "output", position = {-2, -2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -750,7 +750,7 @@ return {
       },
       {
         always_draw_covers = true,
-        pipe_connections = {{direction = 3, flow_direction = "output", position = {0, -2}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "output", position = {0, -2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -927,7 +927,7 @@ return {
         volume = 100,
       },
       {
-        pipe_connections = {{direction = 3, flow_direction = "output", position = {2, -2}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "output", position = {2, -2}}},
         pipe_covers = {
           east = {
             layers = {
@@ -2133,7 +2133,7 @@ return {
     },
     icon = "__space-age-of-exploration__/space-age/graphics/icons/cryogenic-plant.png",
     icon_draw_specification = {scale = 2, shift = {0, -0.3}},
-    icons_positioning = {{inventory_index = 26, max_icons_per_row = 4, shift = {0, 0.95}}},
+    icons_positioning = {{inventory_index = defines.inventory.crafter_modules, max_icons_per_row = 4, shift = {0, 0.95}}},
     max_health = 350,
     minable = {mining_time = 0.2, result = "cryogenic-plant"},
     module_slots = 8,

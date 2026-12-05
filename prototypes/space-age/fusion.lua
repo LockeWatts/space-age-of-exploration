@@ -472,10 +472,10 @@ return {
     input_fluid_box = {
       filter = "fluoroketone-cold",
       pipe_connections = {
-        {direction = 13, flow_direction = "input-output", position = {-2.5, -1.5}},
-        {direction = 13, flow_direction = "input-output", position = {-2.5, 1.5}},
-        {direction = 0, flow_direction = "input-output", position = {2.5, -1.5}},
-        {direction = 0, flow_direction = "input-output", position = {2.5, 1.5}},
+        {direction = defines.direction.west, flow_direction = "input-output", position = {-2.5, -1.5}},
+        {direction = defines.direction.west, flow_direction = "input-output", position = {-2.5, 1.5}},
+        {direction = defines.direction.east, flow_direction = "input-output", position = {2.5, -1.5}},
+        {direction = defines.direction.east, flow_direction = "input-output", position = {2.5, 1.5}},
       },
       production_type = "input",
       volume = 1000,
@@ -488,42 +488,42 @@ return {
       connections = {
         {
           category = "fusion-reactor-plasma",
-          location = {direction = 3, position = {-1.5, -3}},
+          location = {direction = defines.direction.north, position = {-1.5, -3}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-plasma",
-          location = {direction = 3, position = {1.5, -3}},
+          location = {direction = defines.direction.north, position = {1.5, -3}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-coolant",
-          location = {direction = 0, position = {3, -1.5}},
+          location = {direction = defines.direction.east, position = {3, -1.5}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-coolant",
-          location = {direction = 0, position = {3, 1.5}},
+          location = {direction = defines.direction.east, position = {3, 1.5}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-plasma",
-          location = {direction = 8, position = {1.5, 3}},
+          location = {direction = defines.direction.south, position = {1.5, 3}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-plasma",
-          location = {direction = 8, position = {-1.5, 3}},
+          location = {direction = defines.direction.south, position = {-1.5, 3}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-coolant",
-          location = {direction = 13, position = {-3, 1.5}},
+          location = {direction = defines.direction.west, position = {-3, 1.5}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
         {
           category = "fusion-reactor-coolant",
-          location = {direction = 13, position = {-3, -1.5}},
+          location = {direction = defines.direction.west, position = {-3, -1.5}},
           neighbour_category = {"fusion-reactor-plasma", "fusion-reactor-coolant"},
         },
       },
@@ -534,25 +534,25 @@ return {
       pipe_connections = {
         {
           connection_category = {"fusion-reactor"},
-          direction = 8,
+          direction = defines.direction.south,
           flow_direction = "input-output",
           position = {-1.5, 2.5},
         },
         {
           connection_category = {"fusion-reactor"},
-          direction = 8,
+          direction = defines.direction.south,
           flow_direction = "input-output",
           position = {1.5, 2.5},
         },
         {
           connection_category = {"fusion-reactor"},
-          direction = 3,
+          direction = defines.direction.north,
           flow_direction = "input-output",
           position = {-1.5, -2.5},
         },
         {
           connection_category = {"fusion-reactor"},
-          direction = 3,
+          direction = defines.direction.north,
           flow_direction = "input-output",
           position = {1.5, -2.5},
         },
@@ -1296,43 +1296,43 @@ return {
       pipe_connections = {
         {
           connection_category = {"fusion-reactor", "fusion-generator"},
-          direction = 8,
+          direction = defines.direction.south,
           flow_direction = "input",
           position = {-1, 2},
         },
         {
           connection_category = {"fusion-reactor", "fusion-generator"},
-          direction = 8,
+          direction = defines.direction.south,
           flow_direction = "input",
           position = {1, 2},
         },
         {
           connection_category = {"fusion-generator"},
-          direction = 3,
+          direction = defines.direction.north,
           flow_direction = "output",
           position = {0, -2},
         },
         {
           connection_category = {"fusion-generator"},
-          direction = 13,
+          direction = defines.direction.west,
           flow_direction = "output",
           position = {-1, 0},
         },
         {
           connection_category = {"fusion-generator"},
-          direction = 0,
+          direction = defines.direction.east,
           flow_direction = "output",
           position = {1, 0},
         },
         {
           connection_category = {"fusion-generator"},
-          direction = 13,
+          direction = defines.direction.west,
           flow_direction = "output",
           position = {-1, -1},
         },
         {
           connection_category = {"fusion-generator"},
-          direction = 0,
+          direction = defines.direction.east,
           flow_direction = "output",
           position = {1, -1},
         },
@@ -1348,8 +1348,8 @@ return {
     output_fluid_box = {
       filter = "fluoroketone-hot",
       pipe_connections = {
-        {direction = 3, flow_direction = "output", position = {-1, -2}},
-        {direction = 3, flow_direction = "output", position = {1, -2}},
+        {direction = defines.direction.north, flow_direction = "output", position = {-1, -2}},
+        {direction = defines.direction.north, flow_direction = "output", position = {1, -2}},
       },
       pipe_covers = {
         east = {

@@ -4740,10 +4740,10 @@ return {
     icon = "__space-age-of-exploration__/space-age/graphics/icons/big-mining-drill.png",
     input_fluid_box = {
       pipe_connections = {
-        {direction = 13, position = {-2, -1}},
-        {direction = 0, position = {2, -1}},
-        {direction = 8, position = {1, 2}},
-        {direction = 8, position = {-1, 2}},
+        {direction = defines.direction.west, position = {-2, -1}},
+        {direction = defines.direction.east, position = {2, -1}},
+        {direction = defines.direction.south, position = {1, 2}},
+        {direction = defines.direction.south, position = {-1, 2}},
       },
       pipe_covers = {
         east = {

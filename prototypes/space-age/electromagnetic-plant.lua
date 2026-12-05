@@ -323,7 +323,7 @@ return {
     flags = {"placeable-neutral", "placeable-player", "player-creation"},
     fluid_boxes = {
       {
-        pipe_connections = {{direction = 13, flow_direction = "input-output", position = {-1.5, 0.5}}},
+        pipe_connections = {{direction = defines.direction.west, flow_direction = "input-output", position = {-1.5, 0.5}}},
         pipe_covers = {
           east = {
             layers = {
@@ -493,7 +493,7 @@ return {
         volume = 200,
       },
       {
-        pipe_connections = {{direction = 0, flow_direction = "input-output", position = {1.5, -0.5}}},
+        pipe_connections = {{direction = defines.direction.east, flow_direction = "input-output", position = {1.5, -0.5}}},
         pipe_covers = {
           east = {
             layers = {
@@ -663,7 +663,7 @@ return {
         volume = 200,
       },
       {
-        pipe_connections = {{direction = 8, flow_direction = "input-output", position = {0.5, 1.5}}},
+        pipe_connections = {{direction = defines.direction.south, flow_direction = "input-output", position = {0.5, 1.5}}},
         pipe_covers = {
           east = {
             layers = {
@@ -833,7 +833,7 @@ return {
         volume = 100,
       },
       {
-        pipe_connections = {{direction = 3, flow_direction = "input-output", position = {-0.5, -1.5}}},
+        pipe_connections = {{direction = defines.direction.north, flow_direction = "input-output", position = {-0.5, -1.5}}},
         pipe_covers = {
           east = {
             layers = {
@@ -1289,7 +1289,7 @@ return {
     },
     icon = "__space-age-of-exploration__/space-age/graphics/icons/electromagnetic-plant.png",
     icon_draw_specification = {shift = {0, -0.25}},
-    icons_positioning = {{inventory_index = 26, shift = {0, 1}}},
+    icons_positioning = {{inventory_index = defines.inventory.crafter_modules, shift = {0, 1}}},
     max_health = 350,
     minable = {mining_time = 0.1, result = "electromagnetic-plant"},
     module_slots = 5,
