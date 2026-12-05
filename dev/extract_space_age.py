@@ -106,9 +106,18 @@ def walk_strings(value):
         yield value
 
 
+# Fields whose value is the base game's own, read from the running game instead of
+# copied. The harness has no size files for the base game's sprite sheets, so a copy
+# made here would carry stand-in sizes.
+LIVE = {
+    "belt_reader": 'table.deepcopy(data.raw["transport-belt"]["transport-belt"].belt_animation_set.belt_reader)',
+}
+
+
 def clean(value):
     if isinstance(value, dict):
-        return {k: clean(v) for k, v in value.items() if k not in STRIP and STRIP_CONTAINING not in k}
+        return {k: ("\x01" + LIVE[k] if k in LIVE else clean(v))
+                for k, v in value.items() if k not in STRIP and STRIP_CONTAINING not in k}
     if isinstance(value, list):
         return [clean(v) for v in value]
     if isinstance(value, str) and value.startswith(SPACE_AGE):
@@ -156,6 +165,8 @@ def lua(value, depth=0):
     if isinstance(value, str):
         if value.startswith("\x00"):
             return {"inf": "math.huge", "-inf": "-math.huge", "nan": "0/0"}[value[1:]]
+        if value.startswith("\x01"):
+            return value[1:]        # a Lua expression, see LIVE
         return lua_string(value)
     if isinstance(value, (bool, int, float)):
         return lua_number(value)
@@ -242,12 +253,14 @@ def main():
                 elif re.match(r"__(elevated-rails|quality|recycler|space-age)__/", text):
                     problems.append("%s %s uses %s" % (proto["type"], proto["name"], text))
         missing = sorted(rel for rel in wanted if rel not in art)
-        # A sprite sheet without its size file was loaded with stand-in sizes.
-        text = json.dumps(protos)
+        # A sprite sheet without its size file was loaded with stand-in sizes. That
+        # goes for the base game's sheets too: those have to be listed in LIVE.
+        text = json.dumps(cleaned)
         for placeholder in sorted(full_harness.placeholders):
             mod, path = placeholder.split("/", 1)
-            if mod == "space-age" and ("__space-age__/" + path[:-4] + ".png") in text:
-                problems.append("no size file for " + path[:-4] + ".png")
+            prefix = OURS if mod == "space-age" else "__%s__/" % mod
+            if (prefix + path[:-4] + ".png") in text:
+                problems.append("no size file for %s/%s.png" % (mod, path[:-4]))
         available[file_name] = force or (not missing and not problems)
         size = 0
         if available[file_name]:

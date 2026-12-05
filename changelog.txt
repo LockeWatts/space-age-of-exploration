@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.3
+Date: 05. 12. 2026
+  Bugfixes:
+    - Fixed that the game would not load the mod: the turbo belts' circuit reader graphics were given the wrong size.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.2
 Date: 05. 12. 2026
   Bugfixes:

@@ -10,7 +10,8 @@ checks everything the mod added or changed:
   upgrades  an upgrade target has the same size, collision mask and
             fast-replace group as what it replaces, which the game insists on
   recipes   every recipe is unlocked by a technology and can be made somewhere
-  pipes     every pipe and heat connection faces north, east, south or west
+  pipes     every pipe and heat connection faces north, east, south or west and
+            sits on the edge of the entity that it faces
   engine    the prototypes the game itself needs with space travel on exist
   files     every file the mod's prototypes name is in the mod
   sprites   every image is at least as large as the sprite sheet read from it
@@ -272,16 +273,33 @@ class Check:
             self.problem("no tile named 'empty-space', which the game needs with space travel on")
 
     def connections(self):
-        """A pipe or heat connection may only face north, east, south or west."""
+        """A pipe or heat connection faces north, east, south or west, and sits on
+        the edge of the entity's tiles that it faces."""
+        out = {0: (0, -1), 4: (1, 0), 8: (0, 1), 12: (-1, 0)}
         for kind, name, proto, new in self.ours:
-            if not new:
+            corners = proto.get("collision_box")
+            if not isinstance(corners, list) or len(corners) < 2:
                 continue
+            (left, top), (right, bottom) = [[c.get("x", c.get("#1")), c.get("y", c.get("#2"))] if isinstance(c, dict)
+                                            else c[:2] for c in corners[:2]]
+            # The tiles an entity covers: its collision box grown to whole tiles about its centre.
+            half = [max(1, round(right - left + 0.3)) / 2, max(1, round(bottom - top + 0.3)) / 2]
 
             def visit(value, key):
-                if isinstance(value, dict) and "position" in value and "direction" in value \
-                        and value["direction"] not in (0, 4, 8, 12):
-                    self.problem("%s %s: connection direction %r is not north, east, south or west"
-                                 % (kind, name, value["direction"]))
+                if not (isinstance(value, dict) and "position" in value and "direction" in value):
+                    return
+                where = "%s %s: connection at %s" % (kind, name, value["position"])
+                if value["direction"] not in out:
+                    return self.problem("%s faces %r, not north, east, south or west" % (where, value["direction"]))
+                if value.get("connection_type") in ("underground", "linked") or key == "location":
+                    return      # "location" is a reactor's neighbour link, which sits outside the entity
+                x, y = value["position"][:2]
+                dx, dy = out[value["direction"]]
+                on_edge = abs(x * dx + y * dy + 0.5 - (half[0] if dx else half[1])) < 0.01
+                inside = abs(x) < half[0] and abs(y) < half[1]
+                if not (on_edge and inside):
+                    self.problem("%s is not on the edge it faces (the entity covers %gx%g tiles)"
+                                 % (where, half[0] * 2, half[1] * 2))
             walk(proto, visit)
 
     def leftovers(self, space_age_only):
