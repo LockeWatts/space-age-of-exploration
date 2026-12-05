@@ -40,6 +40,6 @@ Space Exploration's own recipes, machines and names are not changed. Where Space
 
 ## Credits and licence
 
-The code is under the MIT licence. The graphics, sounds and original prototype definitions of the Space Age buildings belong to Wube Software and are not covered by it: see [ASSET_LICENSE_NOTICE.txt](ASSET_LICENSE_NOTICE.txt). The mod is marked as needing the Space Age expansion, so the game only loads it for players who own it.
+The code is under the MIT licence. The graphics, sounds and original prototype definitions of the Space Age buildings belong to Wube Software and are not covered by it: see [ASSET_LICENSE_NOTICE.txt](https://github.com/LockeWatts/space-age-of-exploration/blob/main/ASSET_LICENSE_NOTICE.txt). The mod is marked as needing the Space Age expansion, so the game only loads it for players who own it.
 
 Space Exploration is by Earendel. This mod is not made or endorsed by Wube Software or by Space Exploration's authors.
