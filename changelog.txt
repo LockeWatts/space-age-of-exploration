@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.0
-Date: 03. 12. 2026
+Date: 05. 12. 2026
   Features:
     - Foundry: casts Space Exploration's ingots four times as fast as a casting machine, with 50% built-in productivity. Also casts iridium ingots.
     - Big mining drill: the area mining drill's upgrade, made in the foundry.

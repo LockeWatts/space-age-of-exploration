@@ -12,7 +12,7 @@ Releases are published to the [Factorio mod portal](https://mods.factorio.com) b
 
 ## Each release
 
-1. Run the load check (see "Checking a change" in `README.md`) and start the game with
+1. Run the load check (see `dev/README.md`) and start the game with
    the mod once. The workflow cannot do either: it has no copy of Space Exploration.
 2. Set the new version in `info.json` and add its entry at the top of `changelog.txt`.
 3. Commit to `main`.
